@@ -1,0 +1,513 @@
+# Funding Radar sources
+#
+# One entry per organisation. Fields:
+#   name       shown in the issue and dashboard
+#   category   free text, used for filtering
+#   priority   1 = check first, 3 = background
+#   urls       one or more pages to scan. A funding/grants page works far better than a
+#              homepage. The radar also follows up to 8 "grants/awards/funding" links from each.
+#   rss        optional RSS/Atom feed
+#   active     set to false to pause a source without deleting it
+#   note       anything you want to remember (eligibility, usual deadline...)
+#   also_covers  other rows from the old workbook that pointed at the same site
+#
+# Edit this file right on github.com (pencil icon) and commit.
+
+- name: Arctic Council
+  category: Arctic
+  priority: 1
+  urls:
+  - https://arctic-council.org
+  note: Arctic policy and initiatives
+  also_covers:
+  - Arctic Youth Conference
+  - Arctic Biodiversity Summit
+
+- name: CAFF (Conservation of Arctic Flora and Fauna)
+  category: Arctic
+  priority: 1
+  urls:
+  - https://caff.is
+  note: Arctic biodiversity
+
+- name: IASC
+  category: Arctic
+  priority: 1
+  urls:
+  - https://iasc.info
+  - https://iasc.info/capacity-building/fellowship-program
+  note: Arctic science
+  also_covers:
+  - International Arctic Science Summit Week
+
+- name: UArctic
+  category: Arctic
+  priority: 1
+  urls:
+  - https://www.uarctic.org/activities/awards-grants/
+  - https://www.uarctic.org/news/
+  note: Arctic higher education and research
+  also_covers:
+  - UArctic Summer Schools
+
+- name: APECS
+  category: Arctic
+  priority: 1
+  urls:
+  - https://apecs.is
+  - https://apecs.is/news/apecs-news.html
+  note: Early career polar researchers
+  also_covers:
+  - APECS Workshops and Training
+
+- name: Arctic Frontiers
+  category: Arctic
+  priority: 1
+  urls:
+  - https://www.arcticfrontiers.com
+  note: Arctic science and policy
+  also_covers:
+  - Arctic Frontiers Conference
+
+- name: ArcticNet
+  category: Arctic
+  priority: 1
+  urls:
+  - https://arcticnet.ulaval.ca
+  note: Arctic research network
+
+- name: Polar Knowledge Canada
+  category: Arctic
+  priority: 3
+  urls:
+  - https://www.canada.ca/en/polar-knowledge/funding.html
+  note: Mostly for Canada-based researchers
+
+- name: INTERACT
+  category: Arctic
+  priority: 1
+  urls:
+  - https://interact-inpa.squarespace.com/access-program
+  note: Free access to Arctic research stations; early-career access calls
+
+- name: Nansen Legacy
+  category: Arctic
+  priority: 2
+  urls:
+  - https://arvenetternansen.com
+  note: Project has wound down; only internal workshops showed up
+  active: false
+
+- name: NordForsk
+  category: Nordic
+  priority: 1
+  urls:
+  - https://www.nordforsk.org
+  note: Nordic research funding
+
+- name: Nordic Council of Ministers
+  category: Nordic
+  priority: 1
+  urls:
+  - https://www.norden.org
+  note: Nordic cooperation and mobility
+
+- name: Research Council of Norway
+  category: Nordic
+  priority: 1
+  urls:
+  - https://www.forskningsradet.no/en/call-for-proposals/
+  note: Arctic Field Grant (AFG) for Svalbard fieldwork is announced here each autumn
+
+- name: UiT The Arctic University of Norway
+  category: Nordic
+  priority: 2
+  urls:
+  - https://uit.no
+  note: Add the BFE faculty's PhD funding/travel support page here if you find it
+
+- name: Nord University
+  category: Nordic
+  priority: 3
+  urls:
+  - https://www.nord.no
+  note: Research networks and grants
+
+- name: Ecological Society of America (ESA)
+  category: Ecology
+  priority: 1
+  urls:
+  - https://esa.org/about/awards/
+  - https://esa.org/career-development/internships-and-fellowships/
+  note: Ecology
+  also_covers:
+  - ESA Annual Meeting
+
+- name: British Ecological Society (BES)
+  category: Ecology
+  priority: 1
+  urls:
+  - https://www.britishecologicalsociety.org/section-type/funding/
+  note: Ecology
+  also_covers:
+  - BES Annual Meeting
+
+- name: Society for Conservation Biology (SCB)
+  category: Ecology
+  priority: 1
+  urls:
+  - https://conbio.org/professional-development/
+  note: Conservation science
+
+- name: European Ecological Federation
+  category: Ecology
+  priority: 2
+  urls:
+  - https://eefnet.org
+  note: eefnet.org no longer resolves (Nov 2026); find the new site
+  active: false
+
+- name: INTECOL
+  category: Ecology
+  priority: 3
+  urls:
+  - https://intecol.org
+  note: Site timed out in Nov 2026
+
+- name: American Ornithological Society (AOS)
+  category: Birds
+  priority: 1
+  urls:
+  - https://americanornithology.org/awards-grants/
+  note: Ornithology
+
+- name: Waterbird Society
+  category: Birds
+  priority: 1
+  urls:
+  - https://waterbirds.org/awards/
+  - https://waterbirds.org/research-grants/
+  note: Waterbirds and seabirds
+  also_covers:
+  - Waterbird Society Annual Meeting
+
+- name: Pacific Seabird Group
+  category: Birds
+  priority: 1
+  urls:
+  - https://pacificseabirdgroup.org/student-research-grant/
+  - https://pacificseabirdgroup.org/annual-meeting/travel-awards/
+  note: Seabird ecology
+  also_covers:
+  - International Seabird Conference
+
+- name: Seabird Group UK
+  category: Birds
+  priority: 1
+  urls:
+  - https://seabirdgroup.org.uk/grants
+  note: Small research grants (max £500), priority to members working on Atlantic seabirds
+
+- name: BirdLife International
+  category: Birds
+  priority: 3
+  urls:
+  - https://www.birdlife.org
+  note: Bird conservation
+
+- name: International Wader Study Group
+  category: Birds
+  priority: 2
+  urls:
+  - https://www.waderstudygroup.org/projects/small-grants/
+  note: Shorebird ecology
+
+- name: European Ornithologists Union
+  category: Birds
+  priority: 2
+  urls:
+  - https://www.eou-inst.org
+  note: eou-inst.org no longer resolves (Nov 2026); find the new site. BOU funds EOU conference attendance.
+  active: false
+
+- name: Movebank
+  category: Movement Ecology
+  priority: 1
+  urls:
+  - https://www.movebank.org
+  note: Animal tracking data
+
+- name: ICARUS Initiative
+  category: Movement Ecology
+  priority: 1
+  urls:
+  - https://www.icarus.mpg.de
+  note: Wildlife tracking
+
+- name: Movement Ecology Journal
+  category: Movement Ecology
+  priority: 2
+  urls:
+  - https://movementecologyjournal.biomedcentral.com
+  note: Journals don't post funding
+  active: false
+
+- name: Animal Biotelemetry Journal
+  category: Movement Ecology
+  priority: 2
+  urls:
+  - https://animalbiotelemetry.biomedcentral.com
+  note: Journals don't post funding
+  active: false
+
+- name: Max Planck Institute Animal Behavior
+  category: Movement Ecology
+  priority: 3
+  urls:
+  - https://www.ab.mpg.de
+  note: Movement ecology
+
+- name: Future Earth
+  category: Climate
+  priority: 1
+  urls:
+  - https://futureearth.org/initiatives/funding-initiatives/
+  - https://futureearth.org
+  note: Sustainability and climate
+
+- name: Biodiversa+
+  category: Climate
+  priority: 3
+  urls:
+  - https://www.biodiversa.eu
+  note: Calls are for research consortia, rarely for individuals
+
+- name: IPBES
+  category: Climate
+  priority: 2
+  urls:
+  - https://ipbes.net
+  note: Biodiversity science-policy
+
+- name: European Geosciences Union (EGU)
+  category: Climate
+  priority: 1
+  urls:
+  - https://www.egu.eu
+  - https://www.egu.eu/meetings/support-requests/
+  note: Climate and earth sciences
+  also_covers:
+  - EGU General Assembly
+
+- name: American Geophysical Union (AGU)
+  category: Climate
+  priority: 1
+  urls:
+  - https://www.agu.org
+  note: Climate and earth sciences
+
+- name: ICES
+  category: Marine
+  priority: 1
+  urls:
+  - https://www.ices.dk
+  note: Marine science
+  also_covers:
+  - ICES Training Courses
+
+- name: PICES
+  category: Marine
+  priority: 1
+  urls:
+  - https://www.pices.int
+  note: North Pacific marine science
+
+- name: European Marine Board
+  category: Marine
+  priority: 2
+  urls:
+  - https://www.marineboard.eu
+  note: Marine research policy
+
+- name: IMBeR
+  category: Marine
+  priority: 2
+  urls:
+  - https://imber.info
+  note: Marine ecosystem research
+
+- name: CliC (Climate and Cryosphere)
+  category: Marine
+  priority: 2
+  urls:
+  - https://climate-cryosphere.org
+  note: Cryosphere and climate
+
+- name: Inuit Circumpolar Council
+  category: Indigenous
+  priority: 1
+  urls:
+  - https://www.inuitcircumpolar.com
+  note: Indigenous Arctic issues
+
+- name: Indigenous Peoples Secretariat
+  category: Indigenous
+  priority: 1
+  urls:
+  - https://www.arcticpeoples.com
+  note: Arctic Indigenous engagement
+
+- name: Arctic Youth Network
+  category: Indigenous
+  priority: 2
+  urls:
+  - https://www.arcticyouthnetwork.org
+  note: Youth leadership
+
+- name: Ocean Sciences Meeting
+  category: Conference
+  priority: 1
+  urls:
+  - https://www.agu.org/ocean-sciences-meeting
+  note: Oceanography
+
+- name: Nordic PhD Courses
+  category: Training
+  priority: 1
+  urls:
+  - https://phdcourses.nordforsk.org
+  note: phdcourses.nordforsk.org no longer resolves (Nov 2026)
+  active: false
+
+- name: Marine Research Schools
+  category: Training
+  priority: 2
+  urls:
+  - VARIOUS
+  note: Marine science training
+  also_covers:
+  - European Biodiversity Schools
+
+- name: Svalbard Science Forum (RCN)
+  category: Arctic
+  priority: 1
+  urls:
+  - https://www.forskningsradet.no/en/svalbard-science-forum/ssf-tools-and-funding-schemes/
+  note: Arctic Field Grant (fieldwork in Svalbard for PhD students, deadline usually mid-November) and Svalbard
+    Strategic Grant
+
+- name: Norwegian Ecological Society (Oikos)
+  category: Nordic
+  priority: 1
+  urls:
+  - https://nordicsocietyoikos.org/national-societies/norwegian-ecological-society/funding
+  note: Student conference stipends (roughly NOK 4,500-6,500), first come first served
+
+- name: HK-dir grants and open calls
+  category: Nordic
+  priority: 1
+  urls:
+  - https://hkdir.no/en/grants-and-open-calls
+  note: Arctic research and studies calls, mobility funding
+
+- name: Nansenfondet
+  category: Nordic
+  priority: 2
+  urls:
+  - https://www.nansenfondet.no
+  note: Project support for researchers resident in Norway; deadline 15 January each year
+
+- name: UiB Bionytt (call announcements)
+  category: Nordic
+  priority: 2
+  urls:
+  - https://bionytt.w.uib.no
+  rss: https://bionytt.w.uib.no/feed/
+  note: UiB biology news; reposts RCN, Nansenfondet and other Norwegian calls
+
+- name: ARCTOS network
+  category: Arctic
+  priority: 2
+  urls:
+  - https://arctos.uit.no
+  note: Arctic marine ecosystem research network in Tromsø; PhD courses and workshops
+
+- name: Fram Centre
+  category: Arctic
+  priority: 2
+  urls:
+  - https://framsenteret.no
+  note: NINA is a member; flagship funding for member institutions
+
+- name: American-Scandinavian Foundation
+  category: Nordic
+  priority: 1
+  urls:
+  - https://www.amscan.org/fellowships-grants/
+  note: Fellowships (up to ~$23k) and grants (up to ~$5k) for Americans in the Nordic countries; deadline 1 November
+
+- name: Norway-America Association (NORAM)
+  category: Nordic
+  priority: 2
+  urls:
+  - https://www.noram.no
+  note: Scholarships for Americans studying or doing research in Norway
+
+- name: British Ornithologists' Union (BOU)
+  category: Birds
+  priority: 1
+  urls:
+  - https://www.bou.org.uk/information-for-ecrs
+  - https://bou.org.uk/funding/member-conference-attendance-grants/
+  note: Small research grants (up to £2,000, deadline ~30 Oct), ECR career bursaries, member conference grants (two
+    rounds a year)
+
+- name: World Seabird Union
+  category: Birds
+  priority: 1
+  urls:
+  - https://worldseabirdunion.org/
+  note: World Seabird Conference travel awards
+
+- name: ACAP news
+  category: Birds
+  priority: 2
+  urls:
+  - https://acap.aq/latest-news
+  note: Albatross and petrel agreement news; often reposts seabird funding and conference awards
+
+- name: Association for the Study of Animal Behaviour (ASAB)
+  category: Ecology
+  priority: 2
+  urls:
+  - https://www.asab.org/grants-overview
+  note: 'Members only: research grants and conference attendance grants (up to £500)'
+
+- name: ASLO
+  category: Marine
+  priority: 2
+  urls:
+  - https://www.aslo.org/opportunities-in-aslo/
+  note: Student and early-career travel awards for ASLO meetings (members)
+
+- name: SCAR (Antarctic research)
+  category: Marine
+  priority: 2
+  urls:
+  - https://scar.org
+  - https://scar.org/fellowships-awards/fellowships/information/fellowship-application
+  note: SCAR fellowships (up to $15k) and INSTANT fellowships; relevant for Southern Ocean work
+
+- name: Company of Biologists
+  category: Ecology
+  priority: 2
+  urls:
+  - https://www.biologists.com/grants/
+  note: JEB Travelling Fellowships (up to £3,000) for collaborative lab visits; four deadlines a year
+
+- name: COST Actions
+  category: Nordic
+  priority: 3
+  urls:
+  - https://www.cost.eu
+  note: Short-term scientific missions and conference grants inside COST Actions (Norway is a member)

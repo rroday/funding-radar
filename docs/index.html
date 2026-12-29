@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funding Radar · Rachel Roday</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face { font-family: "Young Serif"; src: url("fonts/young-serif-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Figtree"; font-weight: 300 900; src: url("fonts/figtree-latin-wght-normal.woff2") format("woff2"); font-display: swap; }
+:root {
+  --fjord: #0f3b47; --teal: #1b727e; --lagoon: #79b8bf; --glacier: #d3e7e8;
+  --fog: #f3f7f7; --stone: #55696e; --sand: #d8cdb8; --buoy: #f0b94f; --text: #21444e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fog); color: var(--text); font: 16px/1.55 "Figtree", "Segoe UI", system-ui, sans-serif; }
+a { color: var(--teal); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--buoy); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+header { background: linear-gradient(#e6f0f1, #c4dee1); border-bottom: 1px solid var(--glacier); }
+header .wrap { padding-top: 2.6rem; padding-bottom: 2rem; }
+h1, h2 { font-family: "Young Serif", Georgia, serif; font-weight: 400; color: var(--fjord); letter-spacing: -.005em; }
+h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; margin: 0 0 .5rem; }
+h2 { font-size: 1.4rem; margin: 2.6rem 0 .8rem; }
+.lede { margin: 0; color: var(--stone); max-width: 62ch; }
+.stats { display: flex; flex-wrap: wrap; gap: .8rem 2.4rem; margin-top: 1.4rem; }
+.stat b { display: block; font: 400 1.9rem/1.1 "Young Serif", Georgia, serif; color: var(--fjord); }
+.stat span { font-size: .9rem; color: var(--stone); }
+.controls { position: sticky; top: 0; z-index: 2; background: var(--fog); border-bottom: 1px solid var(--glacier); }
+.controls .wrap { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; padding-top: .8rem; padding-bottom: .8rem; }
+input[type=search], select { font: inherit; color: var(--text); background: #fff; border: 1px solid #c7dadb; border-radius: 6px; padding: .45rem .7rem; }
+input[type=search] { flex: 1 1 260px; min-width: 0; }
+select { max-width: 15rem; }
+.seg { display: inline-flex; border: 1px solid #c7dadb; border-radius: 6px; overflow: hidden; background: #fff; }
+.seg button { font: inherit; border: 0; background: none; padding: .45rem .8rem; color: var(--text); cursor: pointer; }
+.seg button[aria-pressed=true] { background: var(--fjord); color: #fff; }
+.count { margin-left: auto; color: var(--stone); font-size: .9rem; }
+main .wrap { padding-top: 1.2rem; padding-bottom: 4rem; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.item { display: grid; grid-template-columns: 7.2rem 1fr; gap: 1.2rem; background: #fff; border: 1px solid var(--glacier); border-radius: 10px; padding: 1rem 1.2rem; }
+.item > * { min-width: 0; }
+.item.soon { border-left: 4px solid var(--buoy); }
+.when { font-size: .9rem; color: var(--stone); }
+.when b { display: block; font: 400 1.15rem/1.2 "Young Serif", Georgia, serif; color: var(--fjord); }
+.when .left { display: inline-block; margin-top: .25rem; font-size: .8rem; background: var(--glacier); color: var(--fjord); border-radius: 99px; padding: .05rem .55rem; }
+.item.soon .when .left { background: #fbe7bd; }
+.title { font-weight: 650; font-size: 1.05rem; line-height: 1.35; overflow-wrap: anywhere; }
+.meta { font-size: .88rem; color: var(--stone); margin-top: .2rem; overflow-wrap: anywhere; }
+.summary { margin: .45rem 0 0; font-size: .95rem; max-width: 80ch; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .55rem; }
+.chip { font-size: .78rem; border-radius: 99px; padding: .1rem .6rem; background: var(--fog); border: 1px solid var(--glacier); color: var(--fjord); }
+.chip.yes, .chip.likely { background: #e3f1ec; border-color: #b9dccf; }
+.chip.unclear { background: #fff6e2; border-color: #f2dca7; }
+.chip.status { background: var(--fjord); border-color: var(--fjord); color: #fff; }
+.empty { padding: 3rem 0; text-align: center; color: var(--stone); }
+details.health { margin-top: 3rem; }
+details.health summary { cursor: pointer; font-family: "Young Serif", Georgia, serif; color: var(--fjord); font-size: 1.15rem; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; margin-top: .8rem; background: #fff; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--glacier); vertical-align: top; }
+th { color: var(--fjord); font-weight: 650; }
+td.err { color: #8a3b12; }
+footer { background: #0c3743; color: var(--glacier); font-size: .86rem; }
+footer .wrap { padding-top: 2rem; padding-bottom: 2rem; }
+footer a { color: var(--glacier); }
+@media (max-width: 640px) {
+  .item { grid-template-columns: 1fr; gap: .4rem; }
+  .count { margin-left: 0; width: 100%; }
+  select { max-width: 100%; flex: 1 1 45%; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Funding Radar</h1>
+    <p class="lede">Travel grants, small grants, stipends and fellowships for an Arctic seabird PhD in Tromsø.
+      Found monthly by a scraper over <span id="nsrc">…</span> funders, plus an AI search for calls outside that list.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <input type="search" id="q" placeholder="Search titles, funders, topics…" aria-label="Search">
+    <div class="seg" role="group" aria-label="Which items">
+      <button data-view="open" aria-pressed="true">Open</button>
+      <button data-view="short" aria-pressed="false">Shortlist</button>
+      <button data-view="all" aria-pressed="false">Everything</button>
+    </div>
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="type" aria-label="Type"><option value="">All types</option></select>
+    <span class="count" id="count"></span>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <ul class="list" id="list"></ul>
+    <p class="empty" id="empty" hidden>Nothing matches. Try “Everything”.</p>
+    <details class="health">
+      <summary>Source health</summary>
+      <table><thead><tr><th>Source</th><th>Last checked</th><th>Status</th><th>Finds (total)</th><th>Problem</th></tr></thead>
+      <tbody id="health"></tbody></table>
+    </details>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="gen"></span> · Edit sources and keywords in the repository's <code>config/</code> folder ·
+    <a href="https://rroday.github.io">rroday.github.io</a>
+  </div>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today = new Date(); today.setHours(0,0,0,0);
+const DAY = 864e5;
+let DATA = {items: [], sources: []}, view = "open";
+
+function daysLeft(d) { return d ? Math.round((new Date(d + "T00:00:00") - today) / DAY) : null; }
+function fmt(d) { return new Date(d + "T00:00:00").toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"}); }
+
+function isOpen(it) {
+  if (["dismissed", "closed", "applied"].includes(it.status)) return false;
+  const left = daysLeft(it.deadline);
+  if (left !== null && left < 0) return false;
+  if (it.origin === "excel" && it.status === "imported" && !it.deadline) return false; // old Excel rows
+  return true;
+}
+
+function render() {
+  const q = $("#q").value.trim().toLowerCase(), cat = $("#cat").value, type = $("#type").value;
+  let items = DATA.items.filter(it => {
+    if (view === "open" && !isOpen(it)) return false;
+    if (view === "short" && it.status !== "shortlisted") return false;
+    if (cat && it.category !== cat) return false;
+    if (type && it.type !== type) return false;
+    if (q && !`${it.title} ${it.source} ${it.summary} ${it.topic_keywords} ${it.type}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  items.sort((a, b) => (a.deadline || "9999") .localeCompare(b.deadline || "9999")
+    || (b.ai_score || 0) - (a.ai_score || 0) || (a.priority || 9) - (b.priority || 9));
+  $("#count").textContent = `${items.length} shown`;
+  $("#empty").hidden = items.length > 0;
+  $("#list").innerHTML = items.map(it => {
+    const left = daysLeft(it.deadline);
+    const soon = left !== null && left >= 0 && left <= 30;
+    const when = it.deadline
+      ? `<b>${fmt(it.deadline)}</b>${it.deadline_note === "recurring" ? "yearly · " : ""}<span class="left">${left < 0 ? "closed" : left === 0 ? "today" : left + " days"}</span>`
+      : `<b>No date</b>check page`;
+    const chips = [
+      it.status && !["new", "notified", "imported"].includes(it.status) ? `<span class="chip status">${esc(it.status)}</span>` : "",
+      it.eligible ? `<span class="chip ${esc(it.eligible)}">eligible: ${esc(it.eligible)}</span>` : "",
+      it.type ? `<span class="chip">${esc(it.type)}</span>` : "",
+      it.amount ? `<span class="chip">${esc(it.amount)}</span>` : "",
+      ...(it.topic_keywords ? it.topic_keywords.split(", ").slice(0, 4).map(t => `<span class="chip">${esc(t)}</span>`) : []),
+    ].join("");
+    return `<li class="item${soon ? " soon" : ""}">
+      <div class="when">${when}</div>
+      <div>
+        <div class="title"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></div>
+        <div class="meta">${esc(it.source)}${it.category ? " · " + esc(it.category) : ""} · found ${esc(it.first_seen)}${it.origin === "ai-search" && it.category !== "AI search" ? " · AI search" : ""}</div>
+        ${it.summary ? `<p class="summary">${esc(it.summary)}</p>` : ""}
+        <div class="chips">${chips}</div>
+      </div></li>`;
+  }).join("");
+}
+
+function stats() {
+  const open = DATA.items.filter(isOpen);
+  const soon = open.filter(it => { const l = daysLeft(it.deadline); return l !== null && l <= 30; });
+  const short = DATA.items.filter(it => it.status === "shortlisted");
+  const run = DATA.run || {};
+  $("#stats").innerHTML = [
+    [open.length, "open or undated"], [soon.length, "closing within 30 days"],
+    [short.length, "on your shortlist"], [run.date ? fmt(run.date) : "–", "last scan"],
+  ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+}
+
+fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(d => {
+  DATA = d;
+  $("#nsrc").textContent = (d.run && d.run.sources) || d.sources.length || "your";
+  $("#gen").textContent = `Updated ${d.generated || "–"}`;
+  const uniq = k => [...new Set(d.items.map(i => i[k]).filter(Boolean))].sort();
+  uniq("category").forEach(c => $("#cat").insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
+  uniq("type").forEach(t => $("#type").insertAdjacentHTML("beforeend", `<option>${esc(t)}</option>`));
+  $("#health").innerHTML = d.sources.map(s => `<tr><td>${esc(s.source)}</td><td>${esc(s.last_checked)}</td>
+    <td>${esc(s.status)}</td><td>${esc(s.hits_total ?? "")}</td><td class="err">${esc(s.error)}</td></tr>`).join("");
+  stats(); render();
+}).catch(() => { $("#empty").hidden = false; $("#empty").textContent = "No data yet: run the radar once from the Actions tab."; });
+
+$("#q").addEventListener("input", render);
+$("#cat").addEventListener("change", render);
+$("#type").addEventListener("change", render);
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  view = b.dataset.view;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+# Funding Radar keywords. Matching ignores case and handles plurals
+# ("grant" also matches "grants"). Edit on github.com and commit.
+
+# A link is a hit only if its LINK TEXT contains one of these.
+opportunity:
+  # from the original 'Scraper Keywords' sheet
+  - travel grant
+  - travel award
+  - bursary
+  - student support
+  - early career researcher
+  - ECR
+  - conference support
+  - mobility grant
+  - mobility funding
+  - summer school
+  - workshop
+  - training school
+  - funding opportunity
+  - call for applications
+  - call for participants
+  - scholarship
+  - fellowship
+  - seed funding
+  - small grants
+  - networking fund
+  - young investigator
+  - attend conference
+  - financial support
+  - participant support
+  # broader words added Nov-Dec 2026 (pages titled just "Research Grants", "Awards")
+  - grant
+  - award
+  - funding
+  - stipend
+  - field grant
+  - conference grant
+  - access call
+  - transnational access
+  - short-term scientific mission
+  - STSM
+  - research stay
+  # Norwegian
+  - reisestipend
+  - reisestøtte
+  - utlysning
+  - tilskudd
+
+# Topic words (the old 'Rachel Keywords' sheet). Not required for a hit; they're
+# shown next to each hit and used to rank them.
+topics:
+  - Arctic
+  - Birds
+  - Seabirds
+  - Movement Ecology
+  - Biologging
+  - Animal Tracking
+  - Range Shifts
+  - Climate Change
+  - Ecosystems
+  - Trophic Ecology
+  - Marine Ecology
+  - Biodiversity
+  - Conservation
+  - PhD
+  - Early Career Researcher
+  - Norway
+  - Nordic
+  - Svalbard
+  - Barents Sea
+  - Polar
+  - Sea ice
+  - Ornithology
+  - Ocean
+
+# Link titles containing these are never reported.
+exclude:
+  - winner
+  - winners
+  - recipient
+  - recipients
+  - awarded to
+  - report
+  - minutes
+  - presentation
+  - concludes
+  - concluded
+  - spotlight
+  - received
+  - past events
+  - past event
+  - previous
+  - archive
+  - obituary
+  - in memoriam
+  - vacancy
+  - vacancies
+  - job
+  - jobs
+  - PhD position
+  - PhD fellowship
+  - postdoc position
+  - ledig stilling
+  - stipendiat
+
+# Link words that make the radar open a page to look for more hits
+# (only links on the same site; up to 8 per source).
+follow:
+  - grant
+  - grants
+  - funding
+  - fund
+  - funds
+  - award
+  - awards
+  - bursary
+  - bursaries
+  - scholarship
+  - scholarships
+  - fellowship
+  - fellowships
+  - opportunity
+  - opportunities
+  - call
+  - calls
+  - support
+  - prize
+  - prizes
+  - student
+  - students
+  - early career
+  - ECR
+  - travel
+  - mobility
+  - training
+  - course
+  - courses
+  - summer school
+  - apply
+  - stipend
+  - utlysning
+  - utlysninger
+  - tilskudd
+  - støtte
