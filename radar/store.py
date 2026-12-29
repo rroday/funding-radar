@@ -24,7 +24,7 @@ from .extract import url_key
 
 FIELDS = [
     "id", "first_seen", "status", "source", "category", "priority", "title", "url",
-    "type", "deadline", "deadline_note", "amount", "eligible", "ai_score", "summary",
+    "type", "deadline", "deadline_note", "amount", "eligibility", "flags", "eligible", "ai_score", "summary",
     "opp_keywords", "topic_keywords", "origin", "notified", "notes",
 ]
 

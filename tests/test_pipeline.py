@@ -25,7 +25,10 @@ SITES = {
           <li><a href="/files/form.pdf">Application form for grants (PDF)</a></li>
           <li><a href="/support">Student support and bursaries</a></li>
         </ul></main></body></html>""",
-    "https://birds.example/grants/travel-awards": "<main><h1>Student travel awards</h1><p>Deadline: 15 February 2027. Up to $1,000.</p></main>",
+    "https://birds.example/grants/travel-awards": """<head><meta name="description" content="Travel awards help student members present their work at our annual meeting."></head>
+       <main><h1>Student travel awards</h1><p>Deadline: 15 February 2027. Awards of up to $1,000 each.
+       Applicants must be current members of the society and enrolled students.</p></main>""",
+    "https://birds.example/shortlisted-call": "<main><h1>Yearly fieldwork grant</h1><p>Applications open. Deadline: 20 March 2027. Grants up to £1,500.</p></main>",
     "https://birds.example/grants/small-research-grants": "<main><h1>Small research grants</h1><p>Closing date: 30 October 2026.</p></main>",
     "https://birds.example/support": """<main><h1>Student support</h1><p>We offer a travel grant, a bursary
        and a summer school scholarship each year. Apply by 1 March 2027.</p>
@@ -132,6 +135,31 @@ def test_full_run_without_ai(sandbox):
     # dashboard data
     data = json.loads((sandbox / "docs" / "data.json").read_text())
     assert data["run"]["new"] >= 2 and len(data["items"]) == len(res["rows"])
+
+
+def test_page_details_are_filled_in(sandbox):
+    res = run(sandbox)
+    r = next(r for r in res["rows"] if r["title"] == "Student travel awards 2027")
+    assert r["amount"] == "up to $1,000"
+    assert r["summary"].startswith("Travel awards help student members")
+    assert r["eligibility"].startswith("Applicants must be current members")
+    assert "members only" in r["flags"]
+    body = (sandbox / "out" / "issue.md").read_text()
+    assert "up to $1,000" in body and "members only" in body
+
+
+def test_shortlisted_items_get_new_dates(sandbox):
+    st = store.Store(sandbox / "data" / "opportunities.csv")
+    st.add({"url": "https://birds.example/shortlisted-call", "title": "Yearly fieldwork grant",
+            "source": "Old Excel", "status": "shortlisted", "first_seen": "2026-11-01"})
+    st.save()
+    res = run(sandbox)
+    assert [r["title"] for r in res["refreshed"]] == ["Yearly fieldwork grant"]
+    row = store.Store(sandbox / "data" / "opportunities.csv").rows[res["refreshed"][0]["id"]]
+    assert row["deadline"] == "2027-03-20" and row["amount"] == "up to £1,500"
+    assert row["status"] == "shortlisted"            # your status is never changed
+    body = (sandbox / "out" / "issue.md").read_text()
+    assert "New dates on things you've already seen" in body
 
 
 def test_second_run_reports_nothing_new(sandbox):

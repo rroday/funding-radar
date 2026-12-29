@@ -42,25 +42,31 @@ def _line(r: dict) -> str:
     if r.get("type") and r["type"] != "other":
         bits.append(r["type"])
     line = "- [ ] " + " · ".join(bits)
+    if r.get("flags"):
+        line += f" · ⚠️ **{r['flags']}**"
     detail = []
     if r.get("summary"):
         detail.append(r["summary"])
+    if r.get("eligibility") and r["eligibility"] not in r.get("summary", ""):
+        detail.append(f"Who: {r['eligibility']}")
     if r.get("eligible") in ("yes", "likely", "unclear"):
         detail.append(f"eligible: {r['eligible']}")
     if r.get("topic_keywords"):
         detail.append(f"topics: {r['topic_keywords']}")
     if detail:
-        line += "\n  <sub>" + " · ".join(detail) + "</sub>"
+        line += "\n  <sub>" + " · ".join(detail).replace("\n", " ") + "</sub>"
     return line
 
 
 def issue_markdown(new_rows: list[dict], suggestions: list[dict], failures: list[dict],
-                   today: date, ai_note: str) -> tuple[str, str]:
+                   today: date, ai_note: str, refreshed: list[dict] | None = None) -> tuple[str, str]:
+    refreshed = sorted(refreshed or [], key=lambda r: r["deadline"])
     rows = sorted(new_rows, key=lambda r: _sort_key(r, today))
     soon = [r for r in rows if r.get("deadline") and
             (date.fromisoformat(r["deadline"]) - today).days <= 45]
     rest = [r for r in rows if r not in soon]
-    title = f"Funding Radar · {today:%B %Y} · {len(rows)} new"
+    title = f"Funding Radar · {today:%B %Y} · {len(rows)} new" + (
+        f", {len(refreshed)} new dates" if refreshed else "")
     out = [f"**{len(rows)} new** opportunities"
            + (f" · **{len(soon)}** closing within 45 days" if soon else "")
            + (f" · {len(failures)} sources failed" if failures else "")]
@@ -70,6 +76,10 @@ def issue_markdown(new_rows: list[dict], suggestions: list[dict], failures: list
         out += ["", "### Closing soon", *[_line(r) for r in soon]]
     if rest:
         out += ["", "### New" if soon else "### New this run", *[_line(r) for r in rest]]
+    if refreshed:
+        out += ["", "### New dates on things you've already seen",
+                "Shortlisted or earlier finds whose page now shows an upcoming deadline.",
+                *[_line(r) for r in refreshed]]
     if suggestions:
         out += ["", "### Suggested new sources",
                 "Found by the AI search. To monitor one every month, copy its block into `config/sources.yml`.",
@@ -89,7 +99,7 @@ def issue_markdown(new_rows: list[dict], suggestions: list[dict], failures: list
 
 def write_dashboard(rows: list[dict], health: list[dict], run_info: dict) -> None:
     keep = ("id", "first_seen", "status", "source", "category", "priority", "title", "url", "type",
-            "deadline", "deadline_note", "amount", "eligible", "ai_score", "summary",
+            "deadline", "deadline_note", "amount", "eligibility", "flags", "eligible", "ai_score", "summary",
             "topic_keywords", "origin")
     data = {
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),

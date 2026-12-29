@@ -10,7 +10,7 @@ from pathlib import Path
 
 from . import ai
 from .config import load_keywords, load_profile, load_sources
-from .deadlines import find_deadline
+from .details import extract
 from .extract import Hit, SourceScanner, normalize_url, page_text, parse, url_key
 from .fetch import Fetcher
 from .report import issue_markdown, step_summary, write_dashboard
@@ -18,7 +18,8 @@ from .store import Store, save_health
 
 log = logging.getLogger("radar")
 
-MAX_PAGE_READS = 250  # new-hit pages opened per run to look for deadlines
+MAX_PAGE_READS = 250  # new-hit pages opened per run to read deadline, amount, eligibility
+MAX_REFRESH = 80      # shortlisted/reported items re-checked per run for new dates
 
 
 @dataclass
@@ -92,20 +93,60 @@ def run(opts: RunOptions, fetcher: Fetcher | None = None, ai_client=None) -> dic
         except Exception as e:
             log.warning("    AI search failed: %s", e)
 
-    # 3. read each new hit's page: deadline + text for the AI check
+    # 3. open each new hit's page: deadline, amount, description, who can apply, flags
     texts: dict[str, str] = {}
+    details = {}
     hits = list(new_hits.values())
+    if hits and opts.mode != "seed":
+        log.info("Reading %d new pages for deadlines and details...", min(len(hits), MAX_PAGE_READS))
     for n, h in enumerate(hits):
         if opts.mode == "seed" or n >= MAX_PAGE_READS:
             break
         try:
             html = fetcher.get(h.url)
-            texts[h.key] = page_text(parse(html)) if html else ""
+            soup = parse(html) if html else None
+            texts[h.key] = page_text(soup) if soup else ""
+            details[h.key] = extract(texts[h.key], soup, today)
         except Exception as e:
             if h.origin == "ai-search":   # AI-found link that doesn't load: drop it
                 log.info("    dropping unreachable AI result %s (%s)", h.url, e)
                 new_hits.pop(h.key, None)
             texts[h.key] = ""
+
+    # 3b. re-check things you've shortlisted or already been told about that have no
+    #     upcoming deadline: yearly calls post new dates
+    refreshed = []
+    if opts.mode != "seed":
+        stale = [r for r in store.rows.values()
+                 if r["status"] in ("shortlisted", "notified") and r["url"].startswith("http")
+                 and (not r["deadline"] or r["deadline"] < today.isoformat())]
+        stale.sort(key=lambda r: (r["status"] != "shortlisted", r["first_seen"]))
+        if stale:
+            log.info("Re-checking %d shortlisted/reported items for new dates...", min(len(stale), MAX_REFRESH))
+        for r in stale[:MAX_REFRESH]:
+            try:
+                html = fetcher.get(r["url"])
+            except Exception:
+                continue
+            if not html:
+                continue
+            soup = parse(html)
+            d = extract(page_text(soup), soup, today)
+            upd = {}
+            if d.deadline and d.deadline != r["deadline"]:
+                upd.update(deadline=d.deadline, deadline_note=d.deadline_note)
+            for k in ("amount", "eligibility", "summary"):
+                if not r.get(k) and getattr(d, k):
+                    upd[k] = getattr(d, k)
+            if d.flags and not r.get("flags"):
+                upd["flags"] = ", ".join(d.flags)
+            if upd:
+                if opts.mode != "dry-run":
+                    store.update(r["id"], **upd)
+                if upd.get("deadline") and d.deadline_status == "open":
+                    refreshed.append({**r, **upd})
+        if refreshed:
+            log.info("    %d items have a new upcoming deadline", len(refreshed))
 
     # 4. AI check of each new hit
     assessments = {}
@@ -124,22 +165,27 @@ def run(opts: RunOptions, fetcher: Fetcher | None = None, ai_client=None) -> dic
             "opp_keywords": ", ".join(h.opp_keywords), "topic_keywords": ", ".join(h.topic_keywords),
             "status": "imported" if opts.mode == "seed" else "new",
         }
-        dl = find_deadline(texts.get(h.key, ""), today)
+        d = details.get(h.key)
         a = assessments.get(h.key) or h.ai or {}
-        if dl:
-            row["deadline"] = dl.date.isoformat()
-            row["deadline_note"] = "recurring" if dl.recurring else ""
+        if d:
+            row["amount"] = d.amount
+            row["summary"] = d.summary
+            row["eligibility"] = d.eligibility
+            row["flags"] = ", ".join(d.flags)
+        if d and d.deadline:
+            row["deadline"] = d.deadline
+            row["deadline_note"] = d.deadline_note
         elif ai.parse_iso(a.get("deadline")):
             row["deadline"] = ai.parse_iso(a["deadline"]).isoformat()
             row["deadline_note"] = "from AI"
-        if a:
+        if a:  # the AI's reading, when it ran, takes precedence
             row["type"] = a.get("type", "")
-            row["amount"] = a.get("amount") or ""
+            row["amount"] = a.get("amount") or row.get("amount", "")
             row["eligible"] = a.get("eligible", "")
             row["ai_score"] = a.get("relevance", "")
-            row["summary"] = (a.get("summary") or a.get("why") or "").strip()
+            row["summary"] = (a.get("summary") or a.get("why") or row.get("summary") or "").strip()
             if a.get("eligibility_note"):
-                row["summary"] = (row["summary"] + f" ({a['eligibility_note']})").strip()
+                row["eligibility"] = a["eligibility_note"]
             if a.get("is_opportunity") is False or a.get("eligible") == "no":
                 row["status"] = "dismissed"
         if row["status"] == "new" and row.get("deadline") and row["deadline"] < today.isoformat():
@@ -153,8 +199,14 @@ def run(opts: RunOptions, fetcher: Fetcher | None = None, ai_client=None) -> dic
 
     if opts.mode == "dry-run":
         for r in sorted(reportable, key=lambda r: (r.get("deadline") or "9999", r["source"])):
-            print(f"[{r.get('deadline') or 'no deadline':>11}] {r['source']} | {r['title']}\n    {r['url']}")
-        return {"rows": rows, "failures": failures, "suggestions": suggestions}
+            extra = " | ".join(x for x in (r.get("amount"), r.get("flags") and "check: " + r["flags"]) if x)
+            print(f"[{r.get('deadline') or 'no deadline':>11}] {r['source']} | {r['title']}"
+                  + (f"  ({extra})" if extra else "") + f"\n    {r['url']}")
+            if r.get("eligibility"):
+                print(f"    who: {r['eligibility']}")
+        for r in refreshed:
+            print(f"[{r['deadline']:>11}] NEW DATE · {r['source']} | {r['title']}\n    {r['url']}")
+        return {"rows": rows, "failures": failures, "suggestions": suggestions, "refreshed": refreshed}
 
     # 6. save + outputs
     for r in rows:
@@ -162,8 +214,8 @@ def run(opts: RunOptions, fetcher: Fetcher | None = None, ai_client=None) -> dic
     ai_note = ("AI check and search: on." if ai_on else
                "AI check and search: off (add an ANTHROPIC_API_KEY secret to turn on).")
     issue_written = False
-    if opts.mode == "normal" and (reportable or suggestions):
-        title, body = issue_markdown(reportable, suggestions, failures, today, ai_note)
+    if opts.mode == "normal" and (reportable or suggestions or refreshed):
+        title, body = issue_markdown(reportable, suggestions, failures, today, ai_note, refreshed)
         opts.out_dir.mkdir(parents=True, exist_ok=True)
         (opts.out_dir / "issue_title.txt").write_text(title, encoding="utf-8")
         (opts.out_dir / "issue.md").write_text(body, encoding="utf-8")
@@ -183,4 +235,5 @@ def run(opts: RunOptions, fetcher: Fetcher | None = None, ai_client=None) -> dic
         summary += ["", "**Failed sources**", *[f"- {f['source']}: {f['error'][:150]}" for f in failures]]
     step_summary("\n".join(summary))
     log.info("Done. Issue: %s", "written" if issue_written else "none")
-    return {"rows": rows, "failures": failures, "suggestions": suggestions, "issue": issue_written}
+    return {"rows": rows, "failures": failures, "suggestions": suggestions, "issue": issue_written,
+            "refreshed": refreshed}

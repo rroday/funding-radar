@@ -53,6 +53,9 @@ main .wrap { padding-top: 1.2rem; padding-bottom: 4rem; }
 .chip.yes, .chip.likely { background: #e3f1ec; border-color: #b9dccf; }
 .chip.unclear { background: #fff6e2; border-color: #f2dca7; }
 .chip.status { background: var(--fjord); border-color: var(--fjord); color: #fff; }
+.chip.flag { background: #fbe7bd; border-color: #f0b94f; color: #6b4a0b; }
+.who { margin: .35rem 0 0; font-size: .9rem; color: var(--stone); max-width: 80ch; }
+.who b { color: var(--fjord); font-weight: 650; }
 .empty { padding: 3rem 0; text-align: center; color: var(--stone); }
 details.health { margin-top: 3rem; }
 details.health summary { cursor: pointer; font-family: "Young Serif", Georgia, serif; color: var(--fjord); font-size: 1.15rem; }
@@ -75,7 +78,7 @@ footer a { color: var(--glacier); }
   <div class="wrap">
     <h1>Funding Radar</h1>
     <p class="lede">Travel grants, small grants, stipends and fellowships for an Arctic seabird PhD in Tromsø.
-      Found monthly by a scraper over <span id="nsrc">…</span> funders, plus an AI search for calls outside that list.</p>
+      Found monthly by a scraper over <span id="nsrc">…</span> funders<span id="ainote" hidden>, plus an AI search for calls outside that list</span>.</p>
     <div class="stats" id="stats"></div>
   </div>
 </header>
@@ -138,7 +141,7 @@ function render() {
     if (view === "short" && it.status !== "shortlisted") return false;
     if (cat && it.category !== cat) return false;
     if (type && it.type !== type) return false;
-    if (q && !`${it.title} ${it.source} ${it.summary} ${it.topic_keywords} ${it.type}`.toLowerCase().includes(q)) return false;
+    if (q && !`${it.title} ${it.source} ${it.summary} ${it.eligibility} ${it.flags} ${it.topic_keywords} ${it.type}`.toLowerCase().includes(q)) return false;
     return true;
   });
   items.sort((a, b) => (a.deadline || "9999") .localeCompare(b.deadline || "9999")
@@ -153,6 +156,7 @@ function render() {
       : `<b>No date</b>check page`;
     const chips = [
       it.status && !["new", "notified", "imported"].includes(it.status) ? `<span class="chip status">${esc(it.status)}</span>` : "",
+      ...(it.flags ? it.flags.split(", ").map(f => `<span class="chip flag">⚠ ${esc(f)}</span>`) : []),
       it.eligible ? `<span class="chip ${esc(it.eligible)}">eligible: ${esc(it.eligible)}</span>` : "",
       it.type ? `<span class="chip">${esc(it.type)}</span>` : "",
       it.amount ? `<span class="chip">${esc(it.amount)}</span>` : "",
@@ -164,6 +168,7 @@ function render() {
         <div class="title"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></div>
         <div class="meta">${esc(it.source)}${it.category ? " · " + esc(it.category) : ""} · found ${esc(it.first_seen)}${it.origin === "ai-search" && it.category !== "AI search" ? " · AI search" : ""}</div>
         ${it.summary ? `<p class="summary">${esc(it.summary)}</p>` : ""}
+        ${it.eligibility && !(it.summary || "").includes(it.eligibility) ? `<p class="who"><b>Who:</b> ${esc(it.eligibility)}</p>` : ""}
         <div class="chips">${chips}</div>
       </div></li>`;
   }).join("");
@@ -183,6 +188,7 @@ function stats() {
 fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(d => {
   DATA = d;
   $("#nsrc").textContent = (d.run && d.run.sources) || d.sources.length || "your";
+  $("#ainote").hidden = !(d.run && d.run.ai);
   $("#gen").textContent = `Updated ${d.generated || "–"}`;
   const uniq = k => [...new Set(d.items.map(i => i[k]).filter(Boolean))].sort();
   uniq("category").forEach(c => $("#cat").insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));

@@ -29,3 +29,25 @@ def test_no_cue_no_deadline():
 
 def test_recurring_flag():
     assert find_deadline("Deadline: 1 February", TODAY).recurring
+
+
+from radar.details import extract, find_amount
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("The scheme offers awards of up to £2,000 to support small projects.", "up to £2,000"),
+    ("Stipends are generally between 4500 and 6500 NOK.", "4500–6500 NOK"),
+    ("You may apply for a travel grant of NOK 35 000 for participation.", "NOK 35 000"),
+    ("Funding: up to EUR 2500 per grant", "up to EUR 2500"),
+    ("Founded in 1883, the society met in 2026.", ""),
+])
+def test_amounts(text, expected):
+    assert find_amount(text) == expected
+
+
+def test_flags_and_eligibility():
+    d = extract("Open to early-career researchers. Applicants must be BOU members. "
+                "Applicants from UK-based institutions only. Deadline: 5 January 2027.", None, TODAY)
+    assert d.deadline == "2027-01-05" and d.deadline_status == "open"
+    assert "members only" in d.flags and "UK-based only" in d.flags
+    assert d.eligibility.startswith("Open to early-career researchers")

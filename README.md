@@ -11,8 +11,11 @@ Every month (or whenever I press *Run workflow*) GitHub:
    following their "grants / awards / funding" links;
 2. keeps links whose text matches [`config/keywords.yml`](config/keywords.yml), drops past
    winners, reports, job ads and anything dated in earlier years;
-3. opens each new link and reads the deadline (English and Norwegian dates), dropping calls
-   that have already closed;
+3. opens each new link and copies out the deadline (English and Norwegian dates), the amount,
+   the page's own one-line description, the "who can apply" sentence, and warning flags
+   (members only, UK-based only, US institutions only, needs a PhD already…). Calls that have
+   already closed are dropped. Things on my shortlist or already reported that have no upcoming
+   deadline are re-checked every run, so next year's dates show up when they're posted;
 4. *(optional, AI)* checks each new link against [`config/profile.md`](config/profile.md):
    is it a real call, am I eligible, how much, how relevant; then searches the web for
    calls and funders that aren't on my list;
@@ -51,7 +54,8 @@ run should cost cents to roughly a dollar. Set a monthly spend limit in the cons
 2. Repo Settings → Secrets and variables → Actions → **New repository secret** →
    name `ANTHROPIC_API_KEY`, paste the key.
 
-Without the key, everything else still works; the issue just says the AI step is off.
+Without the key, everything else still works, including deadlines, amounts, who-can-apply and
+flags (those come from the page text, not the AI). The issue just says the AI step is off.
 Models can be changed with the `RADAR_TRIAGE_MODEL` / `RADAR_DISCOVER_MODEL` variables
 (defaults: `claude-haiku-5-5` and `claude-sonnet-5-6`).
 
