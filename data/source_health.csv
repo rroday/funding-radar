@@ -1,0 +1,60 @@
+source,last_checked,status,hits_total,new_last_run,error
+ACAP news,2027-01-01,ok,4,4,
+American Geophysical Union (AGU),2027-01-01,error,0,0,403 Client Error: Forbidden for url: https://www.agu.org/
+American Ornithological Society (AOS),2027-01-01,ok,6,6,
+American-Scandinavian Foundation,2027-01-01,error,0,0,404 Client Error: Not Found for url: https://www.amscan.org/fellowships-grants/
+APECS,2027-01-01,ok,16,16,
+Arctic Council,2027-01-01,error,0,0,"('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+Arctic Frontiers,2027-01-01,ok,0,0,
+Arctic Youth Network,2027-01-01,ok,0,0,
+ArcticNet,2027-01-01,ok,0,0,
+ARCTOS network,2027-01-01,ok,2,2,
+ASLO,2027-01-01,ok,10,10,
+Association for the Study of Animal Behaviour (ASAB),2027-01-01,ok,9,9,
+Biodiversa+,2027-01-01,ok,1,1,
+BirdLife International,2027-01-01,ok,0,0,
+British Ecological Society (BES),2027-01-01,ok,11,11,
+British Ornithologists' Union (BOU),2027-01-01,ok,11,11,
+CAFF (Conservation of Arctic Flora and Fauna),2027-01-01,ok,0,0,
+CliC (Climate and Cryosphere),2027-01-01,ok,0,0,
+Company of Biologists,2027-01-01,ok,10,10,
+COST Actions,2027-01-01,ok,3,3,
+Ecological Society of America (ESA),2027-01-01,ok,3,3,
+European Geosciences Union (EGU),2027-01-01,ok,28,28,
+European Marine Board,2027-01-01,ok,0,0,
+Fram Centre,2027-01-01,ok,0,0,
+Future Earth,2027-01-01,ok,3,3,
+HK-dir grants and open calls,2027-01-01,ok,0,0,
+IASC,2027-01-01,ok,1,1,
+ICARUS Initiative,2027-01-01,ok,0,0,
+ICES,2027-01-01,ok,5,5,
+IMBeR,2027-01-01,error,0,0,"('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+Indigenous Peoples Secretariat,2027-01-01,ok,0,0,
+INTECOL,2027-01-01,error,0,0,"HTTPSConnectionPool(host='intecol.org', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='intecol.org', port=443) at 0x7f007604a900>, 'Connection to intecol.org timed out. (connect timeout=30)'))"
+INTERACT,2027-01-01,ok,1,1,
+International Wader Study Group,2027-01-01,ok,0,0,
+Inuit Circumpolar Council,2027-01-01,ok,0,0,
+IPBES,2027-01-01,ok,5,5,
+Marine Research Schools,2027-01-01,error,0,0,Invalid URL 'VARIOUS': No scheme supplied. Perhaps you meant https://VARIOUS?
+Max Planck Institute Animal Behavior,2027-01-01,ok,3,3,
+Movebank,2027-01-01,ok,0,0,
+Nansenfondet,2027-01-01,ok,0,0,
+Nord University,2027-01-01,ok,0,0,
+NordForsk,2027-01-01,ok,6,6,
+Nordic Council of Ministers,2027-01-01,error,0,0,403 Client Error: Forbidden for url: https://www.norden.org/
+Norway-America Association (NORAM),2027-01-01,ok,5,5,
+Norwegian Ecological Society (Oikos),2027-01-01,ok,1,1,
+Ocean Sciences Meeting,2027-01-01,error,0,0,403 Client Error: Forbidden for url: https://www.agu.org/ocean-sciences-meeting
+Pacific Seabird Group,2027-01-01,ok,17,17,
+PICES,2027-01-01,ok,2,2,
+Polar Knowledge Canada,2027-01-01,error,0,0,"HTTPSConnectionPool(host='www.canada.ca', port=443): Read timed out. (read timeout=30)"
+Research Council of Norway,2027-01-01,ok,9,9,
+SCAR (Antarctic research),2027-01-01,ok,20,20,
+Seabird Group UK,2027-01-01,ok,0,0,
+Society for Conservation Biology (SCB),2027-01-01,ok,7,7,
+Svalbard Science Forum (RCN),2027-01-01,error,0,0,404 Client Error: Not Found for url: https://www.forskningsradet.no/en/svalbard-science-forum/ssf-tools-and-funding-schemes/
+UArctic,2027-01-01,ok,10,10,
+UiB Bionytt (call announcements),2027-01-01,ok,0,0,
+UiT The Arctic University of Norway,2027-01-01,ok,0,0,
+Waterbird Society,2027-01-01,ok,9,9,
+World Seabird Union,2027-01-01,error,0,0,502 Server Error: Bad Gateway for url: https://worldseabirdunion.org/
